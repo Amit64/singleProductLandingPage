@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="সিলেটের তাজা অর্গানিক চা — সরাসরি চা বাগান থেকে আপনার কাপে।" />
+    <title>চা বাগান | সিলেটের খাঁটি অর্গানিক চা</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Hind Siliguri', 'Noto Sans Bengali', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif; }
+      .font-serif-display { font-family: 'Playfair Display', serif; }
+
+      /* Scroll reveal */
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      /* Hero overlay */
+      .hero-overlay { background: linear-gradient(180deg, rgba(26,46,36,0.55) 0%, rgba(26,46,36,0.35) 45%, rgba(26,46,36,0.85) 100%); }
+
+      /* Float animation */
+      @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      .floaty { animation: floaty 4s ease-in-out infinite; }
+
+      /* FAQ accordion */
+      .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
+      .faq-item.open .faq-answer { max-height: 400px; }
+      .faq-item.open .faq-chevron { transform: rotate(180deg); }
+      .faq-chevron { transition: transform 0.3s ease; }
+
+      /* Marquee */
+      @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+      .marquee-track { display: inline-flex; white-space: nowrap; animation: marquee 22s linear infinite; }
+
+      /* Hide scrollbar */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Divider texture */
+      .divider-leaf { background-image: radial-gradient(circle at 50% 50%, rgba(120,144,90,0.12) 0%, transparent 70%); }
+    </style>
+  </head>
+
+  <body class="bg-stone-50 text-stone-800 antialiased">
+
+    <!-- ===== NAV ===== -->
+    <nav class="fixed top-0 inset-x-0 z-50 transition-all duration-300" id="nav">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between h-16">
+          <a href="#hero" class="flex items-center gap-2 text-white font-bold text-lg tracking-tight">
+            <span class="w-9 h-9 rounded-full bg-emerald-500/90 flex items-center justify-center text-sm shrink-0">🍵</span>
+            <span>চা বাগান</span>
+          </a>
+          <div class="hidden md:flex items-center gap-7 text-sm text-white/90">
+            <a href="#story" class="hover:text-emerald-300 transition">চায়ের গল্প</a>
+            <a href="#benefits" class="hover:text-emerald-300 transition">কেন এই চা</a>
+            <a href="#packages" class="hover:text-emerald-300 transition">প্যাকেজ</a>
+            <a href="#reviews" class="hover:text-emerald-300 transition">রিভিউ</a>
+            <a href="#faq" class="hover:text-emerald-300 transition">প্রশ্ন</a>
+          </div>
+          <a href="#order" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition shadow-lg shadow-emerald-900/30">
+            অর্ডার করুন
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1787799849671-3e9ecb0fbea3?fm=jpg&q=80&w=1600&auto=format&fit=crop" alt="সিলেটের চা বাগান" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+      <div class="absolute inset-0 hero-overlay"></div>
+      <div class="relative z-10 max-w-4xl mx-auto px-5 text-center pt-20 pb-28 md:py-0">
+        <span class="floaty inline-block bg-white/10 backdrop-blur-md text-emerald-200 text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-white/15 mb-6">
+          🌿 সিলেটের পাহাড়ি চা বাগান থেকে সরাসরি
+        </span>
+        <h1 class="text-white font-bold leading-tight text-3xl sm:text-5xl md:text-6xl mb-5 font-serif-display">
+          প্রকৃতির কোলাহল ছাড়া<br class="hidden sm:block"> তাজা অর্গানিক চা
+        </h1>
+        <p class="text-white/85 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+          সিলেটের সবুজ পাহাড়ের কোল থেকে সংগ্রহ করা তাজা চা পাতা — যত্নসহকারে প্রসেস করে আপনার কাপে তুলে দেওয়া হলো। প্রতিটি চুমুকে মলে থাকবে পাহাড়ের স্নিগ্ধতা।
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#order" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-8 py-4 rounded-full text-lg transition shadow-xl shadow-emerald-900/40 hover:scale-105 active:scale-95">
+            অর্ডার করুন →
+          </a>
+          <a href="#story" class="w-full sm:w-auto border border-white/30 hover:bg-white/10 text-white font-medium px-8 py-4 rounded-full text-lg transition backdrop-blur-sm">
+            চায়ের গল্প জানুন
+          </a>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-10 text-white/75 text-xs sm:text-sm">
+          <span class="flex items-center gap-1.5">✓ সরাসরি চা বাগান থেকে</span>
+          <span class="flex items-center gap-1.5">✓ তাজা পাতা, যত্নে প্রসেস</span>
+          <span class="flex items-center gap-1.5">✓ প্রিমিয়াম প্যাকেজিং</span>
+        </div>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-stone-50 to-transparent"></div>
+    </header>
+
+    <!-- ===== TRUST STRIP ===== -->
+    <div class="bg-emerald-900 text-emerald-100 py-3 overflow-hidden">
+      <div class="marquee-track text-sm font-medium" id="marquee"></div>
+    </div>
+
+    <!-- ===== STORY ===== -->
+    <section id="story" class="py-20 md:py-28 bg-stone-50">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+          <div class="reveal order-2 md:order-1">
+            <p class="text-emerald-700 font-semibold text-sm uppercase tracking-widest mb-3">চায়ের গল্প</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-6 leading-tight font-serif-display">
+              সিলেটের সবুজ পাহাড়ে জন্ম নেওয়া প্রতিটি পাতা
+            </h2>
+            <div class="space-y-4 text-stone-600 leading-relaxed">
+              <p>সিলেটের ঢালু পাহাড়, ভোরের কুয়াশা আর প্রাকৃতিক সবুজে ঘেরা চা বাগান — যেখান থেকে আমাদের চা যাত্রা শুরু করে। প্রতিটি চা পাতা সযত্নে তুলে আনা হয়, যাতে স্বাদ ও সুগন্ধ সম্পূর্ণ মলে থাকে।</p>
+              <p>তাজা পাতা সংগ্রহের পর নির্দিষ্ট তাপমাত্রায় শুকানো, রোলিং ও ফার্মেন্টেশনের মাধ্যমে প্রসেস করা হয়। এরপর সযত্নে সর্টিং করে প্রিমিয়াম প্যাকেজিংয়ে আপনার হাতে পৌঁছে দেওয়া হয়।</p>
+              <p class="text-sm text-stone-400 italic">[এই অংশে চা বাগানের নাম, সুনির্দিষ্ট প্রসেসিং পদ্ধতি ও সার্টিফিকেশনের তথ্য সম্পাদনা করে যুক্ত করুন।]</p>
+            </div>
+          </div>
+          <div class="reveal order-1 md:order-2 grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1782329556582-b356e11ffee3?fm=jpg&q=80&w=600&auto=format&fit=crop" alt="সিলেটের চা বাগানের দৃশ্য" class="rounded-2xl shadow-lg object-cover w-full h-48 sm:h-64" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1766482280244-afd07a7028fc?fm=jpg&q=80&w=600&auto=format&fit=crop" alt="তাজা চা পাতা" class="rounded-2xl shadow-lg object-cover w-full h-48 sm:h-64 mt-8" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1756286477454-258a405f19fe?fm=jpg&q=80&w=600&auto=format&fit=crop" alt="চা সংগ্রহ" class="rounded-2xl shadow-lg object-cover w-full h-48 sm:h-64" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1758390286413-a14f327e1f9c?fm=jpg&q=80&w=600&auto=format&fit=crop" alt="চায়ের কাপ" class="rounded-2xl shadow-lg object-cover w-full h-48 sm:h-64 mt-8" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BENEFITS ===== -->
+    <section id="benefits" class="py-20 md:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14 reveal">
+          <p class="text-emerald-700 font-semibold text-sm uppercase tracking-widest mb-3">কেন এই চা?</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-stone-800 font-serif-display">প্রতিটি কাপে পাহাড়ের স্নিগ্ধতা</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="benefits-grid"></div>
+        <p class="text-center text-xs text-stone-400 mt-8 max-w-2xl mx-auto">উপরিউক্ত তথ্য সাধারণ চা সম্পর্কিত বৈশিষ্ট্যের ভিত্তিতে দেওয়া হয়েছে। কোনো চিকিৎসা পরামর্শ বা রোগ নিরাময়ের দাবি হিসেবে গণ্য করা হবে না।</p>
+      </div>
+    </section>
+
+    <!-- ===== AUTHENTICITY ===== -->
+    <section id="authenticity" class="py-20 md:py-28 bg-stone-50 divider-leaf">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14 reveal">
+          <p class="text-emerald-700 font-semibold text-sm uppercase tracking-widest mb-3">খাঁটি চা চিনবেন কীভাবে?</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-stone-800 font-serif-display">মান যাচাইয়ের কয়েকটি উপায়</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="authenticity-grid"></div>
+        <p class="text-center text-xs text-stone-400 mt-8 max-w-2xl mx-auto">[এই অংশে গুণমান যাচাই ও কোয়ালিটি কন্ট্রোল সংক্রান্ত নির্দিষ্ট তথ্য সম্পাদনা করে যুক্ত করুন।]</p>
+      </div>
+    </section>
+
+    <!-- ===== COMPARISON ===== -->
+    <section id="comparison" class="py-20 md:py-28 bg-white">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="text-center mb-14 reveal">
+          <p class="text-emerald-700 font-semibold text-sm uppercase tracking-widest mb-3">সাধারণ চা বনাম আমাদের চা</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-stone-800 font-serif-display">পার্থক্যটা স্বাদেই বোঝা যায়</h2>
+        </div>
+        <div class="reveal overflow-x-auto no-scrollbar">
+          <table class="w-full text-sm border-collapse min-w-[520px]">
+            <thead>
+              <tr>
+                <th class="text-left p-4 bg-stone-50 rounded-tl-2xl font-semibold text-stone-700">বৈশিষ্ট্য</th>
+                <th class="p-4 bg-stone-50 font-semibold text-stone-500">সাধারণ চা</th>
+                <th class="p-4 bg-emerald-600 text-white rounded-tr-2xl font-semibold">আমাদের চা</th>
+              </tr>
+            </thead>
+            <tbody class="text-stone-600" id="comparison-body"></tbody>
+          </table>
+        </div>
+        <p class="text-center text-xs text-stone-400 mt-6">এই তুলনা সাধারণ মানদণ্ডের ভিত্তিতে তৈরি। নির্দিষ্ট প্রতিযোগী সম্পর্কে কোনো দাবি নয়।</p>
+      </div>
+    </section>
+
+    <!-- ===== PACKAGES ===== -->
+    <section id="packages" class="py-20 md:py-28 bg-stone-50">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14 reveal">
+          <p class="text-emerald-700 font-semibold text-sm uppercase tracking-widest mb-3">প্যাকেজ ও দাম</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-stone-800 font-serif-display">আপনার প্রয়োজন অনুযায়ী বেছে নিন</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="packages-grid"></div>
+        <p class="text-center text-xs text-stone-400 mt-6">উল্লিখিত মূল্য ও ছাড় সম্পাদনাযোগ্য স্থানধারক। প্রকৃত মূল্য প্রযোজ্য হবে।</p>
+      </div>
+    </section>
+
+    <!-- ===== SPECIAL OFFERS ===== -->
+    <section id="offers" class="py-20 md:py-24 bg-emerald-900 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <img src="https://images.unsplash.com/photo-1760074057746-388f7e66c61e?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="" class="w-full h-full object-cover" loading="lazy" />
+      </div>
+      <div class="max-w-5xl mx-auto px-5 relative">
+        <div class="text-center mb-12 reveal">
+          <p class="text-emerald-300 font-semibold text-sm uppercase tracking-widest mb-3">বিশেষ অফার</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-white font-serif-display">এখনই অর্ডার করে সাশ্রয় করুন</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="offers-grid"></div>
+        <p class="text-center text-xs text-emerald-200/50 mt-8">সকল অফার সম্পাদনাযোগ্য স্থানধারক। প্রযোজ্য না হলে পরিবর্তন বা মুছে ফেলুন।</p>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section id="reviews" class="py-20 md:py-28 bg-stone-50">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14 reveal">
+          <p class="text-emerald-700 font-semibold text-sm uppercase tracking-widest mb-3">গ্রাহকদের মতামত</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-stone-800 font-serif-display">যারা চেখে দেখেছেন</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="reviews-grid"></div>
+        <p class="text-center text-xs text-stone-400 mt-8">উল্লিখিত রিভিউ নমুনা হিসেবে দেওয়া হয়েছে। প্রকৃত গ্রাহকদের মতামত দিয়ে প্রতিস্থাপন করুন।</p>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="py-20 md:py-28 bg-white">
+      <div class="max-w-3xl mx-auto px-5">
+        <div class="text-center mb-14 reveal">
+          <p class="text-emerald-700 font-semibold text-sm uppercase tracking-widest mb-3">সাধারণ প্রশ্ন</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-stone-800 font-serif-display">আপনার প্রশ্নের উত্তর</h2>
+        </div>
+        <div class="space-y-3" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== ORDER FORM ===== -->
+    <section id="order" class="py-20 md:py-28 bg-stone-50">
+      <div class="max-w-2xl mx-auto px-5">
+        <div class="text-center mb-12 reveal">
+          <p class="text-emerald-700 font-semibold text-sm uppercase tracking-widest mb-3">অর্ডার করুন</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-3 font-serif-display">সহজে অর্ডার কনফার্ম করুন</h2>
+          <p class="text-stone-500 text-sm">নিচের তথ্য পূরণ করুন — আমরা দ্রুত যোগাযোগ করব।</p>
+        </div>
+        <form id="order-form" class="reveal bg-white rounded-3xl shadow-xl shadow-stone-200/50 border border-stone-100 p-6 sm:p-8 space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">আপনার নাম *</label>
+            <input type="text" name="name" required placeholder="পুরো নাম লিখুন"
+                   class="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">মোবাইল নম্বর *</label>
+            <input type="tel" name="phone" required placeholder="01XXXXXXXXX"
+                   class="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">ডেলিভারি ঠিকানা *</label>
+            <textarea name="address" required rows="2" placeholder="বাসা/হোল্ডিং নম্বর, রোড, এলাকা"
+                      class="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">জেলা *</label>
+            <select name="district" required
+                    class="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition bg-white">
+              <option value="" disabled selected>জেলা নির্বাচন করুন</option>
+              <option>সিলেট</option><option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option>
+              <option>খুলনা</option><option>বরিশাল</option><option>রংপুর</option><option>ময়মনসিংহ</option>
+              <option>কুমিল্লা</option><option>নারায়ণগঞ্জ</option><option>গাজীপুর</option><option>অন্যান্য</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-medium text-stone-700 mb-1.5">প্যাকেজ *</label>
+              <select name="package" id="pkg-select" required
+                      class="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-stone-700 mb-1.5">পরিমাণ *</label>
+              <div class="flex items-center gap-3">
+                <button type="button" id="qty-minus" class="w-11 h-11 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 transition font-bold text-lg shrink-0">−</button>
+                <input type="number" name="quantity" id="qty-input" value="1" min="1"
+                       class="w-full text-center rounded-xl border border-stone-200 px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+                <button type="button" id="qty-plus" class="w-11 h-11 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 transition font-bold text-lg shrink-0">+</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">পেমেন্ট পদ্ধতি *</label>
+            <div class="grid grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="cod" checked class="peer sr-only" />
+                <div class="border border-stone-200 rounded-xl p-3 text-center text-xs font-medium text-stone-600 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 transition">💵 Cash on Delivery</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="bkash" class="peer sr-only" />
+                <div class="border border-stone-200 rounded-xl p-3 text-center text-xs font-medium text-stone-600 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 transition">📱 bKash</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="nagad" class="peer sr-only" />
+                <div class="border border-stone-200 rounded-xl p-3 text-center text-xs font-medium text-stone-600 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 transition">📲 Nagad</div>
+              </label>
+            </div>
+          </div>
+          <!-- Price summary -->
+          <div class="bg-stone-50 rounded-2xl p-5 space-y-2 border border-stone-100">
+            <div class="flex justify-between text-sm text-stone-600">
+              <span>প্যাকেজ মূল্য</span>
+              <span id="sum-subtotal"></span>
+            </div>
+            <div class="flex justify-between text-sm text-stone-600">
+              <span>ডেলিভারি চার্জ</span>
+              <span id="sum-delivery"></span>
+            </div>
+            <div class="border-t border-stone-200 pt-2 flex justify-between font-bold text-stone-800">
+              <span>সর্বমোট</span>
+              <span id="sum-total"></span>
+            </div>
+            <p class="text-xs text-stone-400 pt-1">ডেলিভারি চার্জ জেলাভেদে ভিন্ন হতে পারে (সম্পাদনাযোগ্য)।</p>
+          </div>
+          <button type="submit" id="order-submit"
+                  class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-lg py-4 rounded-2xl transition shadow-lg shadow-emerald-900/20 active:scale-[0.98]">
+            অর্ডার কনফার্ম করুন →
+          </button>
+          <p class="text-center text-xs text-stone-400">⚠️ এই ফর্মটি ডেমো হিসেবে কাজ করে। অর্ডার সংরক্ষণের জন্য ব্যাকএন্ড সংযোজন প্রয়োজন।</p>
+          <div id="order-success" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-4 text-sm text-center font-medium"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== DELIVERY INFO ===== -->
+    <section id="delivery" class="py-16 md:py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-2xl md:text-3xl font-bold text-stone-800 font-serif-display">ডেলিভারি তথ্য</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" id="delivery-grid"></div>
+        <p class="text-center text-xs text-stone-400 mt-6">সকল ডেলিভারি তথ্য সম্পাদনাযোগ্য স্থানধারক।</p>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-stone-900 text-stone-300 pt-16 pb-24 md:pb-10">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          <div class="lg:col-span-2">
+            <div class="flex items-center gap-2 text-white font-bold text-lg mb-4">
+              <span class="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center text-sm">🍵</span>
+              চা বাগান
+            </div>
+            <p class="text-sm leading-relaxed text-stone-400 max-w-md mb-4">সিলেটের পাহাড়ি চা বাগান থেকে সরাসরি আপনার কাপে — তাজা, খাঁটি ও যত্নে প্রসেস করা অর্গানিক চা।</p>
+            <p class="text-sm text-stone-400">📞 ফোন: <span class="text-emerald-400">[আপনার ফোন নম্বর]</span></p>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold text-sm mb-4">দ্রুত লিংক</h4>
+            <ul class="space-y-2.5 text-sm text-stone-400">
+              <li><a href="#story" class="hover:text-emerald-400 transition">চায়ের গল্প</a></li>
+              <li><a href="#packages" class="hover:text-emerald-400 transition">প্যাকেজ ও দাম</a></li>
+              <li><a href="#faq" class="hover:text-emerald-400 transition">সাধারণ প্রশ্ন</a></li>
+              <li><a href="#order" class="hover:text-emerald-400 transition">অর্ডার করুন</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold text-sm mb-4">নীতিমালা ও যোগাযোগ</h4>
+            <ul class="space-y-2.5 text-sm text-stone-400">
+              <li><a href="#" class="hover:text-emerald-400 transition">ডেলিভারি নীতি</a></li>
+              <li><a href="#" class="hover:text-emerald-400 transition">ফেরত ও প্রতিস্থাপন</a></li>
+              <li><a href="#" class="hover:text-emerald-400 transition">গোপনীয়তা নীতি</a></li>
+            </ul>
+            <div class="flex gap-3 mt-5">
+              <a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-emerald-600 flex items-center justify-center transition" aria-label="WhatsApp">💬</a>
+              <a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-emerald-600 flex items-center justify-center transition" aria-label="Facebook">📘</a>
+              <a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-emerald-600 flex items-center justify-center transition" aria-label="Instagram">📷</a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-stone-800 pt-6 text-center text-xs text-stone-500">
+          © <span id="year"></span> চা বাগান — সর্বস্বত্ব সংরক্ষিত। [ব্র্যান্ড নাম, লোগো ও যোগাযোগের তথ্য সম্পাদনা করুন।]
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== STICKY MOBILE ORDER BUTTON ===== -->
+    <a href="#order" id="sticky-order"
+       class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-emerald-600 text-white text-center font-bold py-4 shadow-2xl shadow-emerald-900/40 transition-transform">
+      এখনই অর্ডার করুন
+    </a>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+      /* ============================================================
+         DATA
+         ============================================================ */
+      const PACKAGES = [
+        { id: '100g',  size: '১০০ গ্রাম', name: 'ট্রায়াল প্যাক',  regular: 320,  price: 250,  desc: 'প্রথমবার চেখে দেখার জন্য ছোট প্যাকেজ।', popular: false },
+        { id: '250g',  size: '২৫০ গ্রাম', name: 'রেগুলার প্যাক',  regular: 680,  price: 540,  desc: 'দৈনন্দিন চায়ের জন্য আদর্শ প্যাকেজ।',     popular: false },
+        { id: '500g',  size: '৫০০ গ্রাম', name: 'ফ্যামিলি প্যাক', regular: 1250, price: 990,  desc: 'পরিবারের জন্য সবচেয়ে জনপ্রিয় প্যাকেজ।',  popular: true  },
+        { id: '1kg',   size: '১ কেজি',   name: 'ভ্যালু প্যাক',    regular: 2300, price: 1750, desc: 'বেশি পরিমাণে লাভবান মূল্যে বড় প্যাকেজ।', popular: false },
+      ]
+
+      const BENEFITS = [
+        { icon: '🌿', title: 'প্রাকৃতিক সুগন্ধ', desc: 'তাজা চা পাতার প্রাকৃতিক সুগন্ধ প্রতিটি কাপে ছড়িয়ে পড়ে, যা অন্য কোনো কৃত্রিম সুগন্ধে মেলে না।' },
+        { icon: '🍵', title: 'সমৃদ্ধ স্বাদ', desc: 'সযত্নে প্রসেস করা চা পাতা থেকে তৈরি হয় গাঢ়, পরিপূর্ণ স্বাদের এক কাপ চা।' },
+        { icon: '🤲', title: 'যত্নে প্রসেস', desc: 'পাতা সংগ্রহ থেকে প্যাকেজিং পর্যন্ত প্রতিটি ধাপে রয়েছে সতর্ক তত্ত্বাবধান।' },
+        { icon: '🌱', title: 'মানসম্মত পাতা', desc: 'নির্বাচিত তাজা চা পাতা ব্যবহার করা হয়, যাতে ধারাবাহিকভাবে ভালো মান নিশ্চিত হয়।' },
+        { icon: '⛰️', title: 'সিলেটের ঐতিহ্য', desc: 'বাংলাদেশের অন্যতম চা উৎপাদন অঞ্চল সিলেটের দীর্ঘ চা চাষের ঐতিহ্য থেকে আসা চা।' },
+        { icon: '🍃', title: 'প্রাকৃতিক অ্যান্টিঅক্সিডেন্ট', desc: 'চায়ে প্রাকৃতিকভাবে অ্যান্টিঅক্সিডেন্ট রয়েছে, যা দৈনন্দিন চায়ের অভিজ্ঞতাকে আরও আনন্দদায়ক করে তোলে।' },
+      ]
+
+      const AUTHENTICITY = [
+        { icon: '👁️', title: 'পাতার রং ও আকার', desc: 'ভালো মানের চায়ের পাতা একরকম, গাঢ় বাদামী-সবুজ রঙের হয়। অতিরিক্ত কালো বা উজ্জ্বল রং কৃত্রিম রং প্রয়োগের ইঙ্গিত দিতে পারে।' },
+        { icon: '👃', title: 'সুগন্ধ', desc: 'খাঁটি চায়ের প্রাকৃতিক, মৃদু সুগন্ধ থাকে। কৃত্রিম সুগন্ধযুক্ত চা শুঁকলে অস্বাভাবিক গন্ধ অনুভূত হতে পারে।' },
+        { icon: '☕', title: 'কাপের রং ও স্বাদ', desc: 'ব্রু করার পর চায়ের রং স্বাভাবিক সোনালী-বাদামী হওয়া উচিত। স্বাদ হবে মৃদু, ভারসাম্যপূর্ণ ও পরিপূর্ণ।' },
+        { icon: '📦', title: 'প্যাকেজিং ও তাজা থাকা', desc: 'বায়ুরোধী, মানসম্মত প্যাকেজিং চায়ের স্বাদ ও সুগন্ধ সম্পূর্ণ মলে রাখে। খোলা বা নিম্নমানের প্যাকেজিং সতেজতা নষ্ট করে।' },
+        { icon: '🔍', title: 'উৎসের স্বচ্ছতা', desc: 'চা যেখান থেকে আসছে তার বিষয়ে স্বচ্ছ তথ্য থাকা উচিত। আমরা সরাসরি চা বাগান থেকে সংগ্রহের তথ্য প্রদান করি।' },
+        { icon: '⚖️', title: 'ধারাবাহিক মান', desc: 'প্রতিটি ব্যাচে একই মান বজায় রাখতে আমরা পাতা সংগ্রহ থেকে প্যাকেজিং পর্যন্ত নিয়মিত তত্ত্বাবধান করি।' },
+      ]
+
+      const COMPARISON = [
+        ['পাতার মান', 'মিশ্র, অনিয়ন্ত্রিত', 'নির্বাচিত তাজা পাতা'],
+        ['সুগন্ধ', 'হালকা বা কৃত্রিম', 'প্রাকৃতিক ও সমৃদ্ধ'],
+        ['প্রসেসিং', 'অনিয়মিত', 'যত্নে নিয়ন্ত্রিত'],
+        ['তাজা থাকা', 'প্যাকেজিং নির্ভর', 'বায়ুরোধী প্রিমিয়াম প্যাকেজিং'],
+        ['উৎসের স্বচ্ছতা', 'অস্পষ্ট', 'সরাসরি চা বাগান থেকে'],
+        ['মান নিয়ন্ত্রণ', 'সীমিত', 'প্রতিটি ধাপে তত্ত্বাবধান'],
+      ]
+
+      const OFFERS = [
+        { icon: '🎁', title: 'প্রথম অর্ডার অফার', desc: 'প্রথমবার অর্ডার করলে বিশেষ ছাড় (সম্পাদনাযোগ্য)।' },
+        { icon: '📦', title: 'মাল্টি-প্যাক ছাড়', desc: 'একাধিক প্যাকেজ অর্ডার করলে অতিরিক্ত সাশ্রয় (সম্পাদনাযোগ্য)।' },
+        { icon: '🚚', title: 'ফ্রি ডেলিভারি', desc: 'নির্দিষ্ট মূল্যের বেশি অর্ডারে ফ্রি ডেলিভারি (সম্পাদনাযোগ্য)।' },
+      ]
+
+      const REVIEWS = [
+        { name: 'রাফসান আহমেদ',  loc: 'ঢাকা',     rating: 5, text: 'সুগন্ধ আর স্বাদ দারুণ! সকালে এক কাপ চা দিয়ে দিন শুরু করতে দারুণ লাগে। প্যাকেজিংও খুব সুন্দর।' },
+        { name: 'নুসরাত জাহান',  loc: 'চট্টগ্রাম', rating: 5, text: 'সিলেটের চায়ের কথা শুনেছি, কিন্তু এই স্বাদ আগে পাইনি। খাঁটি মনে হয়, কালারও সুন্দর আসে।' },
+        { name: 'তানভীর হাসান',  loc: 'সিলেট',    rating: 4, text: 'ডেলিভারি দ্রুত পেয়েছি। চায়ের মান ভালো, পরিবারের সবাই পছন্দ করেছে। ফ্যামিলি প্যাক নেওয়াই ভালো।' },
+        { name: 'সাবরিনা আক্তার', loc: 'রাজশাহী',  rating: 5, text: 'কালার, সুগন্ধ আর স্বাদ—তিনটিতেই সন্তুষ্ট। বাজারের সাধারণ চায়ের সাথে তুলনাই হয় না।' },
+        { name: 'ইমরান খান',     loc: 'কুমিল্লা',  rating: 5, text: 'অফিসে সবাই এই চা খায় এখন। কোলাহল ছাড়াই অর্ডার করা গেল, পেমেন্টও সহজ ছিল।' },
+        { name: 'ফারজানা ইসলাম', loc: 'বরিশাল',   rating: 4, text: 'প্রথমবার ট্রায়াল প্যাক নিয়েছিলাম, এখন ফ্যামিলি প্যাক নিচ্ছি। সুপারিশ করব।' },
+      ]
+
+      const FAQS = [
+        { q: 'এই চা কোথা থেকে সংগ্রহ করা হয়?', a: 'আমাদের চা সিলেটের পাহাড়ি চা বাগান থেকে সংগ্রহ করা হয়। সরাসরি বাগান থেকে তুলে আনা তাজা চা পাতা যত্নসহকারে প্রসেস করে প্যাকেজিং করা হয়।' },
+        { q: 'এটি কি সত্যিই অর্গানিক?', a: 'আমাদের চা প্রাকৃতিক পরিবেশে চাষ করা হয় এবং যত্নসহকারে প্রসেস করা হয়। তবে সরকারি অর্গানিক সার্টিফিকেশন সংক্রান্ত তথ্য প্রদানের আগে আমরা নিশ্চিত হতে চাই — তাই এটি একটি সম্পাদনাযোগ্য স্থানধারক হিসেবে রাখা হয়েছে।' },
+        { q: 'কীভাবে চা তৈরি বা প্রসেস করা হয়?', a: 'তাজা চা পাতা সংগ্রহের পর নির্দিষ্ট তাপমাত্রায় শুকানো, রোলিং এবং ফার্মেন্টেশনের মাধ্যমে প্রসেস করা হয়। এরপর সযত্নে সর্টিং ও প্যাকেজিং করা হয় যাতে স্বাদ ও সুগন্ধ সম্পূর্ণ মলে থাকে।' },
+        { q: 'চা কীভাবে সংরক্ষণ করব?', a: 'চা শুকনো, ঠান্ডা ও আলোবিহীন স্থানে বায়ুরোধী পাত্রে সংরক্ষণ করুন। ভেজা হাত বা চামচ দিয়ে চা না তোলাই ভালো। সঠিকভাবে সংরক্ষণ করলে স্বাদ ও সুগন্ধ দীর্ঘদিন বজায় থাকে।' },
+        { q: 'কোন প্যাকেজটি আমার জন্য উপযুক্ত?', a: 'একবার চেখে দেখতে চাইলে ১০০ গ্রাম ট্রায়াল প্যাক, দৈনন্দিন ব্যবহারের জন্য ২৫০ গ্রাম বা ৫০০ গ্রাম ফ্যামিলি প্যাক, আর বেশি পরিমাণে লাভবান মূল্যে নিতে চাইলে ১ কেজি ভ্যালু প্যাক বেছে নিন।' },
+        { q: 'অর্ডার করার কতদিন পর পণ্য পাব?', a: 'সিলেটের ভেতরে সাধারণত ১–২ দিন এবং সিলেটের বাইরে ২–৪ দিনের মধ্যে পণ্য পৌঁছে যায় (সম্পাদনাযোগ্য)।' },
+        { q: 'ডেলিভারি চার্জ কত?', a: 'সিলেটের ভেতরে ৳৬০ এবং সিলেটের বাইরে ৳১২০ (সম্পাদনাযোগ্য)। নির্দিষ্ট মূল্যের বেশি অর্ডার করলে ফ্রি ডেলিভারি প্রযোজ্য হতে পারে।' },
+        { q: 'Cash on Delivery কি available?', a: 'হ্যাঁ, Cash on Delivery (COD) উপলব্ধ। এছাড়া bKash ও Nagad-এর মাধ্যমেও পেমেন্ট করতে পারবেন (সম্পাদনাযোগ্য)।' },
+        { q: 'অর্ডার করার পর পণ্য পরিবর্তন বা ফেরত দেওয়া যাবে কি?', a: 'পণ্য হাতে পাওয়ার পর যদি কোনো সমস্যা থাকে, তবে নির্দিষ্ট সময়ের মধ্যে যোগাযোগ করলে প্রতিস্থাপন বা ফেরতের ব্যবস্থা রয়েছে (সম্পাদনাযোগ্য নীতি)।' },
+      ]
+
+      const DELIVERY = [
+        { icon: '🏔️', title: 'সিলেটের ভেতরে', desc: 'ডেলিভারি চার্জ ৳৬০<br>সময়: ১–২ দিন' },
+        { icon: '🇧🇩', title: 'সিলেটের বাইরে', desc: 'ডেলিভারি চার্জ ৳১২০<br>সময়: ২–৪ দিন' },
+        { icon: '💵', title: 'Cash on Delivery', desc: 'সিলেট ও সারা দেশে<br>COD উপলব্ধ' },
+        { icon: '🚚', title: 'ফ্রি ডেলিভারি', desc: '৳[AMOUNT] এর বেশি<br>অর্ডারে (সম্পাদনাযোগ্য)' },
+      ]
+
+      /* ============================================================
+         HELPERS
+         ============================================================ */
+      const fmt = (n) => '৳' + n.toLocaleString('bn-BD')
+      const el = (id) => document.getElementById(id)
+      const escapeAttr = (s) => String(s).replace(/'/g, "\\'")
+
+      /* ============================================================
+         RENDER DYNAMIC CONTENT
+         ============================================================ */
+
+      // Marquee
+      const marqueeItems = ['🌿 ১০০% তাজা চা পাতা', '🚚 সারা বাংলাদেশ ডেলিভারি', '💵 Cash on Delivery', '🔒 নিরাপদ প্যাকেজিং', '📦 সরাসরি চা বাগান থেকে']
+      el('marquee').innerHTML = Array(2).fill(0).map(() =>
+        marqueeItems.map(item => `<span class="px-8">${item}</span>`).join('')
+      ).join('')
+
+      // Benefits
+      el('benefits-grid').innerHTML = BENEFITS.map(b => `
+        <div class="reveal bg-stone-50 border border-stone-100 rounded-2xl p-7 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-2xl mb-5">${b.icon}</div>
+          <h3 class="text-lg font-bold text-stone-800 mb-2.5">${b.title}</h3>
+          <p class="text-stone-600 text-sm leading-relaxed">${b.desc}</p>
+        </div>
+      `).join('')
+
+      // Authenticity
+      el('authenticity-grid').innerHTML = AUTHENTICITY.map(a => `
+        <div class="reveal bg-white rounded-2xl p-7 border border-stone-100 hover:shadow-lg transition">
+          <div class="flex items-center gap-4 mb-3">
+            <span class="text-2xl">${a.icon}</span>
+            <h3 class="font-bold text-stone-800">${a.title}</h3>
+          </div>
+          <p class="text-stone-600 text-sm leading-relaxed">${a.desc}</p>
+        </div>
+      `).join('')
+
+      // Comparison
+      el('comparison-body').innerHTML = COMPARISON.map(row => `
+        <tr class="border-b border-stone-100">
+          <td class="p-4 font-medium text-stone-700">${row[0]}</td>
+          <td class="p-4 text-center text-stone-400">${row[1]}</td>
+          <td class="p-4 text-center bg-emerald-50/50 font-medium text-emerald-800">${row[2]}</td>
+        </tr>
+      `).join('')
+
+      // Packages
+      el('packages-grid').innerHTML = PACKAGES.map(p => {
+        const save = p.regular - p.price
+        return `
+        <div class="reveal relative bg-white rounded-2xl border ${p.popular ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-stone-100'} p-6 flex flex-col hover:shadow-xl transition duration-300">
+          ${p.popular ? '<span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-xs font-semibold px-4 py-1.5 rounded-full whitespace-nowrap">সবচেয়ে জনপ্রিয়</span>' : ''}
+          <div class="w-full h-36 rounded-xl mb-5 overflow-hidden bg-gradient-to-br from-emerald-100 to-stone-100 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1760074057731-83e375873eb5?fm=jpg&q=80&w=400&auto=format&fit=crop" alt="${p.name}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <h3 class="font-bold text-stone-800 text-lg">${p.size}</h3>
+          <p class="text-emerald-700 text-sm font-medium mb-3">${p.name}</p>
+          <p class="text-stone-500 text-xs leading-relaxed mb-4 flex-grow">${p.desc}</p>
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="text-2xl font-bold text-stone-800">${fmt(p.price)}</span>
+            <span class="text-sm text-stone-400 line-through">${fmt(p.regular)}</span>
+          </div>
+          <p class="text-xs text-emerald-600 font-medium mb-5">সাশ্রয় ${fmt(save)}</p>
+          <button onclick="selectPackage('${escapeAttr(p.id)}')" class="w-full ${p.popular ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-stone-800 hover:bg-stone-700'} text-white font-semibold py-3 rounded-xl transition active:scale-95">
+            এই প্যাকেজটি অর্ডার করুন
+          </button>
+        </div>
+        `
+      }).join('')
+
+      // Offers
+      el('offers-grid').innerHTML = OFFERS.map(o => `
+        <div class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 text-center hover:bg-white/15 transition">
+          <div class="text-3xl mb-4">${o.icon}</div>
+          <h3 class="text-white font-bold mb-2">${o.title}</h3>
+          <p class="text-emerald-100/80 text-sm leading-relaxed">${o.desc}</p>
+        </div>
+      `).join('')
+
+      // Reviews
+      el('reviews-grid').innerHTML = REVIEWS.map(r => `
+        <div class="reveal bg-white rounded-2xl border border-stone-100 p-6 hover:shadow-lg transition">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-lg shrink-0">
+              ${r.name.charAt(0)}
+            </div>
+            <div>
+              <p class="font-semibold text-stone-800 text-sm">${r.name}</p>
+              <p class="text-stone-400 text-xs">${r.loc}</p>
+            </div>
+          </div>
+          <div class="text-amber-400 text-sm mb-3">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+          <p class="text-stone-600 text-sm leading-relaxed">${r.text}</p>
+        </div>
+      `).join('')
+
+      // FAQ
+      el('faq-list').innerHTML = FAQS.map((f, i) => `
+        <div class="faq-item reveal border border-stone-200 rounded-xl overflow-hidden">
+          <button class="faq-toggle w-full flex items-center justify-between p-5 text-left hover:bg-stone-50 transition" data-index="${i}">
+            <span class="font-semibold text-stone-800 text-sm sm:text-base">${f.q}</span>
+            <svg class="faq-chevron w-5 h-5 text-emerald-600 shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-5"><p class="text-stone-600 text-sm leading-relaxed pb-5 pt-0">${f.a}</p></div>
+        </div>
+      `).join('')
+
+      // Package select options
+      el('pkg-select').innerHTML = PACKAGES.map(p =>
+        `<option value="${p.id}">${p.size} — ${p.name} (${fmt(p.price)})</option>`
+      ).join('')
+      el('pkg-select').value = '500g'
+
+      // Delivery
+      el('delivery-grid').innerHTML = DELIVERY.map(d => `
+        <div class="reveal text-center bg-stone-50 rounded-2xl p-6 border border-stone-100">
+          <div class="text-3xl mb-3">${d.icon}</div>
+          <h3 class="font-bold text-stone-800 text-sm mb-2">${d.title}</h3>
+          <p class="text-stone-500 text-xs leading-relaxed">${d.desc}</p>
+        </div>
+      `).join('')
+
+      // Year
+      el('year').textContent = new Date().getFullYear()
+
+      // Sticky button text
+      el('sticky-order').textContent = `এখনই অর্ডার করুন — ${fmt(250)} থেকে শুরু`
+
+      /* ============================================================
+         INTERACTIVITY
+         ============================================================ */
+
+      // Nav scroll effect
+      window.addEventListener('scroll', () => {
+        const nav = el('nav')
+        if (window.scrollY > 40) {
+          nav.classList.add('bg-stone-900/90', 'backdrop-blur-md', 'shadow-lg')
+        } else {
+          nav.classList.remove('bg-stone-900/90', 'backdrop-blur-md', 'shadow-lg')
+        }
+      })
+
+      // Scroll reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') })
+      }, { threshold: 0.12 })
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
+      })
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item')
+          const wasOpen = item.classList.contains('open')
+          document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'))
+          if (!wasOpen) item.classList.add('open')
+        })
+      })
+
+      // Package selection from card buttons
+      window.selectPackage = (id) => {
+        const select = el('pkg-select')
+        select.value = id
+        select.dispatchEvent(new Event('change'))
+        el('order').scrollIntoView({ behavior: 'smooth' })
+      }
+
+      // Quantity selector
+      const qtyInput = el('qty-input')
+      el('qty-minus').addEventListener('click', () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1)
+        updateSummary()
+      })
+      el('qty-plus').addEventListener('click', () => {
+        qtyInput.value = Math.min(99, parseInt(qtyInput.value) + 1)
+        updateSummary()
+      })
+      qtyInput.addEventListener('input', updateSummary)
+
+      // Price calculation
+      function updateSummary() {
+        const pkgId = el('pkg-select').value
+        const pkg = PACKAGES.find(p => p.id === pkgId)
+        const qty = parseInt(qtyInput.value) || 1
+        const subtotal = pkg.price * qty
+        const districtEl = document.querySelector('[name="district"]')
+        const isSylhet = districtEl && districtEl.value === 'সিলেট'
+        const delivery = isSylhet ? 60 : 120
+        const total = subtotal + delivery
+        el('sum-subtotal').textContent = fmt(subtotal)
+        el('sum-delivery').textContent = fmt(delivery)
+        el('sum-total').textContent = fmt(total)
+      }
+
+      el('pkg-select').addEventListener('change', updateSummary)
+      document.querySelector('[name="district"]').addEventListener('change', updateSummary)
+
+      // Order form submit (demo)
+      el('order-form').addEventListener('submit', (e) => {
+        e.preventDefault()
+        const form = e.target
+        const data = new FormData(form)
+        const pkg = PACKAGES.find(p => p.id === data.get('package'))
+        const success = el('order-success')
+        success.innerHTML = `✅ ধন্যবাদ, <strong>${data.get('name')}</strong>! আপনার অর্ডার গ্রহণ করা হয়েছে (${pkg.size} × ${data.get('quantity')})। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।`
+        success.classList.remove('hidden')
+        const submitBtn = el('order-submit')
+        submitBtn.textContent = 'অর্ডার গৃহীত হয়েছে ✓'
+        submitBtn.classList.add('bg-emerald-700')
+        submitBtn.classList.remove('bg-emerald-600')
+        setTimeout(() => {
+          form.reset()
+          el('pkg-select').value = '500g'
+          qtyInput.value = 1
+          updateSummary()
+          success.classList.add('hidden')
+          submitBtn.textContent = 'অর্ডার কনফার্ম করুন →'
+          submitBtn.classList.remove('bg-emerald-700')
+          submitBtn.classList.add('bg-emerald-600')
+        }, 6000)
+      })
+
+      // Sticky button hide when order section is visible
+      const stickyBtn = el('sticky-order')
+      const stickyObserver = new IntersectionObserver(([entry]) => {
+        stickyBtn.style.transform = entry.isIntersecting ? 'translateY(100%)' : 'translateY(0)'
+      }, { threshold: 0.1 })
+      stickyObserver.observe(el('order'))
+
+      // Initialize price summary
+      updateSummary()
+    </script>
+  </body>
+</html>
